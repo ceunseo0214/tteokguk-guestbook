@@ -1,40 +1,20 @@
-# 새해 한 그릇 — 떡국 & 방명록
+# 떡국 방명록 무료 배포
 
-떡국을 먹는 모션을 보고 새해 인사를 남기면, 한 사람의 방명록이 식탁 위의 떡국 한 그릇으로 쌓이는 반응형 웹사이트입니다.
+## 구성
+- Render Free Web Service
+- Supabase Free PostgreSQL
+- 방명록은 Supabase에 저장되어 Render 재시작/절전 후에도 유지됩니다.
 
-## 실행하기
+## 1. Supabase 설정
+1. https://supabase.com 에서 Free 프로젝트를 생성합니다.
+2. SQL Editor에서 `supabase-schema.sql` 내용을 실행합니다.
+3. Project Settings → API에서 Project URL과 `service_role` 키를 복사합니다.
+4. `service_role` 키는 비밀키입니다. GitHub나 브라우저에 올리지 마세요.
 
-1. Node.js 18 이상을 설치합니다.
-2. 이 폴더에서 터미널을 열고 `npm start`를 실행합니다.
-3. 브라우저에서 `http://localhost:3000`에 접속합니다.
+## 2. Render 설정
+1. Render에서 New → Blueprint를 선택하고 이 GitHub 저장소를 연결합니다.
+2. `SUPABASE_URL`에 Supabase Project URL을 입력합니다.
+3. `SUPABASE_SERVICE_ROLE_KEY`에 Supabase service_role 키를 입력합니다.
+4. 배포를 진행합니다.
 
-별도의 패키지 설치는 필요하지 않습니다.
-
-## 공유 웹사이트로 공개하기
-
-다른 사용자들이 같은 방명록을 보려면 이 프로젝트 전체를 Node.js 서버로 배포해야 합니다. `npm start` 명령을 실행할 수 있고 `data/guestbook.json` 파일이 재시작 이후에도 보존되는 호스팅을 사용하세요. 임시 파일 시스템을 쓰는 서버리스 정적 호스팅에 그대로 올리면 방명록 저장이 유지되지 않을 수 있습니다.
-
-## 데이터 및 동작
-
-- `data/guestbook.json`에 방명록이 저장됩니다.
-- `GET /api/guestbook`: 방명록 목록을 불러옵니다.
-- `POST /api/guestbook`: 닉네임과 메시지를 저장합니다.
-- 닉네임은 최대 12자, 메시지는 최대 120자입니다.
-- 기본 예시 서버는 같은 IP에서 10초에 한 번씩 등록할 수 있도록 제한합니다.
-- `index.html`을 파일로 직접 열면 해당 브라우저의 localStorage에 저장되는 미리보기 모드로 동작합니다. 이 모드의 글은 다른 사용자와 공유되지 않습니다.
-
-## 운영 전 참고
-
-실제 공개 운영에서는 데이터베이스, 자동 백업, HTTPS, 스팸 방지 및 관리자 삭제 기능을 추가하는 것을 권장합니다. 현재 예시 서버는 소규모 시연을 위한 JSON 파일 저장 방식입니다.
-
-
-## Render 공개 배포 (공동 방명록)
-
-이 프로젝트에는 `render.yaml` Blueprint가 포함되어 있습니다. Git 저장소 루트에 올린 뒤 Render Dashboard에서 **New → Blueprint**로 저장소를 연결하면 싱가포르 리전에 Node 웹 서비스와 1GB 영구 디스크 설정을 생성할 수 있습니다. 방명록 데이터는 `/var/data/guestbook.json`에 저장되므로 재시작/재배포 후에도 유지됩니다. 영구 디스크는 유료 웹 서비스가 필요합니다.
-
-- Health check: `GET /healthz`
-- API: `GET/POST /api/guestbook`
-- `TRUST_PROXY=true`는 호스팅 프록시가 전달한 방문자 IP 기준으로 등록 제한을 분리합니다.
-- 디스크가 붙은 서비스는 단일 인스턴스로 운영해야 합니다.
-
-배포 후 Render가 발급한 `https://<service-name>.onrender.com` 주소로 iOS Safari와 Android Chrome에서 접속하면 됩니다.
+Render Free 서비스는 15분간 요청이 없으면 절전되고, 다시 접속할 때 깨어나는 데 약 1분 걸릴 수 있습니다. Supabase Free 프로젝트는 1주일간 활동이 부족하면 일시 중지될 수 있습니다.
