@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <meta name="description" content="따뜻한 떡국 한 그릇을 나누고 새해의 안부를 남기는 작은 식탁." />
+  <title>새해 한 그릇 — 떡국과 방명록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f0e6;
+      --paper-deep: #eee6d7;
+      --ink: #252820;
+      --muted: #77766d;
+      --red: #b84330;
+      --red-dark: #963626;
+      --green: #53634b;
+      --line: rgba(50, 49, 40, .15);
+      --table: #b77c52;
+      --table-dark: #925c3c;
+      --white: #fffdf8;
+      --shadow: 0 22px 55px rgba(72, 52, 35, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "Noto Sans KR", sans-serif; letter-spacing: -.035em;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .page-shell { overflow: hidden; }
+    .topbar {
+      width: min(1160px, calc(100% - 48px)); margin: 0 auto;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 25px; height: 25px; border: 1px solid var(--red); border-radius: 50%; display: grid; place-items: center; color: var(--red); font-family: Georgia, serif; font-size: 15px; }
+    .top-note { color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    .hero {
+      position: relative; min-height: 660px; width: min(1160px, calc(100% - 48px)); margin: auto;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 35px; padding: 65px 0 78px;
+    }
+    .hero::before { content: ""; position: absolute; width: 460px; height: 460px; border: 1px solid rgba(184,67,48,.12); border-radius: 50%; left: 47%; top: 50%; transform: translate(-50%,-45%); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 1; padding-left: clamp(0px, 4vw, 52px); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .18em; margin-bottom: 25px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 { font-size: clamp(42px, 5.1vw, 68px); line-height: 1.23; letter-spacing: -.075em; margin: 0; font-weight: 700; }
+    h1 em { color: var(--red); font-style: normal; }
+    .hero-desc { margin: 23px 0 0; color: #747268; font-size: 14px; line-height: 2; word-break: keep-all; }
+    .hero-meta { margin-top: 38px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; }
+    .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+    .bowl-stage { min-height: 445px; position: relative; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 430px; height: 430px; border: 1px solid rgba(81,85,68,.11); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; background: var(--red); width: 6px; height: 6px; border-radius: 50%; }
+    .orbit::before { top: 69px; left: 69px; }
+    .orbit::after { bottom: 50px; right: 78px; width: 4px; height: 4px; background: var(--green); }
+    .bowl-wrap { position: relative; width: 350px; height: 330px; display: grid; place-items: end center; z-index: 1; }
+    .steam { position: absolute; bottom: 248px; width: 18px; height: 55px; border-left: 2px solid rgba(130,126,112,.48); border-radius: 50%; filter: blur(.2px); animation: steam 3.2s ease-in-out infinite; }
+    .steam.s1 { left: 112px; animation-delay: .2s; height: 48px; }
+    .steam.s2 { left: 166px; animation-delay: 1s; height: 63px; }
+    .steam.s3 { left: 219px; animation-delay: .55s; height: 44px; }
+    @keyframes steam { 0%,100% { transform: translateY(8px) scaleX(.8); opacity: 0; } 35% { opacity: .8; } 70% { transform: translateY(-10px) scaleX(1.25); opacity: .25; } }
+    .bowl-svg { width: 340px; height: 250px; overflow: visible; filter: drop-shadow(0 21px 14px rgba(80,52,34,.16)); transform-origin: 50% 80%; animation: bowl-float 4.5s ease-in-out infinite; }
+    @keyframes bowl-float { 0%,100% { transform: translateY(0) rotate(-.5deg); } 50% { transform: translateY(-7px) rotate(.5deg); } }
+    .bowl-shadow { position: absolute; bottom: 2px; width: 250px; height: 25px; background: rgba(86,57,39,.15); border-radius: 50%; filter: blur(11px); }
+    .spoon { position: absolute; width: 175px; height: 22px; border-radius: 20px; background: linear-gradient(90deg,#c2a27a,#ead9b7 55%,#b38d62); top: 172px; left: 44px; transform: rotate(-25deg) translate(-220px, -70px); opacity: 0; z-index: 3; box-shadow: 0 4px 8px rgba(65,44,30,.15); }
+    .spoon::before { content: ""; position: absolute; left: -23px; top: -8px; width: 42px; height: 38px; border-radius: 50%; background: #cdb58f; border: 3px solid #ae9167; }
+    .bowl-wrap.eating .spoon { animation: scoop 1.7s cubic-bezier(.45,0,.3,1) forwards; }
+    .bowl-wrap.eating .bowl-svg { animation: munch 1.7s ease-in-out forwards; }
+    .bowl-wrap.eating .steam { animation-play-state: paused; opacity: 0; }
+    @keyframes scoop { 0% { transform: rotate(-25deg) translate(-220px,-70px); opacity: 0; } 18% { opacity: 1; } 58% { transform: rotate(-14deg) translate(36px,-15px); opacity: 1; } 100% { transform: rotate(-32deg) translate(250px,-100px); opacity: 0; } }
+    @keyframes munch { 0%,100% { transform: translateY(0) scale(1); } 38% { transform: translateY(5px) scale(.98); } 70% { transform: translateY(-2px) scale(1.015); } }
+    .bowl-caption { position: absolute; right: -7px; bottom: 22px; color: var(--green); font-family: "DM Serif Display", Georgia, serif; font-size: 15px; transform: rotate(-8deg); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+    .btn { border: 0; min-height: 52px; padding: 0 24px; border-radius: 3px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--red); box-shadow: 0 8px 18px rgba(184,67,48,.16); }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-quiet { color: #69685f; background: transparent; border: 1px solid rgba(61,59,49,.22); }
+    .btn-quiet:hover { border-color: var(--ink); }
+    .status-line { min-height: 24px; margin-top: 17px; color: var(--green); font-size: 12px; }
+    .section-divider { width: min(1160px, calc(100% - 48px)); height: 1px; background: var(--line); margin: 0 auto; }
+    .guest-section { padding: 95px 0 110px; }
+    .section-inner { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 42px; }
+    .section-kicker { font-size: 10px; color: var(--red); font-weight: 800; letter-spacing: .18em; margin-bottom: 13px; }
+    h2 { font-size: clamp(29px, 3.6vw, 43px); margin: 0; letter-spacing: -.07em; line-height: 1.3; }
+    .section-sub { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 11px 0 0; }
+    .count-wrap { display: flex; flex-direction: column; align-items: end; gap: 5px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .count { color: var(--red); font-family: "DM Serif Display", Georgia, serif; font-size: 37px; line-height: 1; }
+    .table-scene { position: relative; padding: 36px; border-radius: 8px; background-color: var(--table); background-image: repeating-linear-gradient(3deg, transparent 0 42px, rgba(91,48,29,.09) 43px, transparent 45px), repeating-linear-gradient(91deg, transparent 0 180px, rgba(255,230,198,.07) 181px, transparent 184px), radial-gradient(ellipse at 20% 0%, rgba(255,231,199,.18), transparent 55%), linear-gradient(135deg, rgba(122,70,42,.05), rgba(76,45,29,.12)); box-shadow: inset 0 2px 4px rgba(255,255,255,.13), 0 18px 35px rgba(80,54,34,.11); }
+    .table-scene::before { content: "OUR NEW YEAR TABLE"; position: absolute; top: 13px; left: 22px; font-family: "DM Serif Display", Georgia, serif; color: rgba(255,247,226,.66); font-size: 9px; letter-spacing: .2em; }
+    .table-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 27px 20px; }
+    .guest-card { min-width: 0; position: relative; padding: 18px 13px 17px; border-radius: 5px; background: rgba(255,249,235,.91); box-shadow: 0 8px 15px rgba(67,42,27,.13); text-align: center; animation: settle .55s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes settle { from { transform: translateY(-13px) rotate(-2deg); opacity: 0; } to { transform: translateY(0) rotate(0); opacity: 1; } }
+    .guest-card:nth-child(3n + 2) { transform: translateY(8px) rotate(.7deg); }
+    .guest-card:nth-child(3n) { transform: rotate(-.7deg); }
+    .mini-bowl { height: 105px; display: grid; place-items: center; position: relative; }
+    .mini-bowl svg { width: 142px; max-width: 100%; filter: drop-shadow(0 7px 5px rgba(78,48,27,.17)); }
+    .guest-name { margin: 11px 0 7px; font-size: 12px; font-weight: 800; }
+    .guest-message { margin: 0 auto; max-width: 260px; color: #69665d; font-size: 12px; line-height: 1.75; word-break: break-word; white-space: pre-wrap; }
+    .guest-date { display: block; margin-top: 12px; color: #aaa294; font-size: 9px; letter-spacing: .04em; }
+    .empty-table { grid-column: 1/-1; min-height: 250px; display: grid; place-items: center; text-align: center; color: rgba(255,249,235,.9); padding: 30px; }
+    .empty-plate { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 17px; border: 5px solid rgba(255,249,235,.5); box-shadow: inset 0 0 0 2px rgba(255,249,235,.22); display: grid; place-items: center; font-size: 29px; }
+    .empty-table strong { display: block; font-size: 14px; margin-bottom: 6px; }
+    .empty-table p { margin: 0; font-size: 11px; opacity: .78; }
+    .write-area { margin: 40px auto 0; max-width: 720px; background: var(--white); border: 1px solid var(--line); padding: 34px 38px 37px; box-shadow: var(--shadow); display: none; }
+    .write-area.visible { display: block; animation: settle .4s ease both; }
+    .write-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .write-top h3 { margin: 0; font-size: 20px; letter-spacing: -.06em; }
+    .write-top span { color: var(--red); font-family: "DM Serif Display", Georgia, serif; font-size: 13px; }
+    .field { margin-top: 17px; }
+    .field label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; }
+    .field input, .field textarea { display: block; width: 100%; border: 1px solid #e5dfd3; outline: none; border-radius: 2px; padding: 13px 14px; background: #fcfaf5; color: var(--ink); font-size: 13px; transition: border-color .2s, box-shadow .2s; }
+    .field input:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(83,99,75,.08); }
+    .field textarea { min-height: 105px; resize: vertical; line-height: 1.7; }
+    .field-hint { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; color: #aaa397; font-size: 10px; }
+    .form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; }
+    .form-message { min-height: 17px; color: var(--red); font-size: 11px; }
+    .btn-submit { min-width: 140px; }
+    .guest-cta { display: flex; justify-content: center; margin-top: 32px; }
+    .guest-cta .btn { background: rgba(255,253,248,.78); border: 1px solid rgba(61,59,49,.2); color: var(--ink); }
+    footer { padding: 25px 24px 34px; text-align: center; color: #999488; font-size: 10px; letter-spacing: .06em; }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 13px 18px; border-radius: 3px; color: white; background: #33362d; font-size: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.15); transition: .3s; max-width: calc(100% - 32px); text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .loading { opacity: .55; pointer-events: none; }
+    @media (max-width: 760px) {
+      .topbar { height: 62px; width: calc(100% - 36px); }
+      .top-note { font-size: 9px; }
+      .hero { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 12px; padding: 58px 0 62px; min-height: auto; }
+      .hero-copy { padding: 0 4px; text-align: center; }
+      .eyebrow { justify-content: center; margin-bottom: 18px; }
+      h1 { font-size: clamp(39px, 10vw, 58px); }
+      .hero-desc { font-size: 12px; }
+      .hero-meta { justify-content: center; margin-top: 23px; }
+      .actions { justify-content: center; margin-top: 24px; }
+      .status-line { text-align: center; }
+      .bowl-stage { min-height: 330px; margin-top: -2px; }
+      .orbit { width: 315px; height: 315px; }
+      .bowl-wrap { transform: scale(.82); margin: -13px 0; }
+      .bowl-caption { right: -23px; }
+      .section-inner, .section-divider { width: calc(100% - 36px); }
+      .guest-section { padding: 70px 0 75px; }
+      .section-heading { align-items: start; margin-bottom: 28px; }
+      .section-sub { font-size: 11px; }
+      .count { font-size: 30px; }
+      .table-scene { padding: 31px 13px 15px; }
+      .table-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 10px; }
+      .guest-card { padding: 12px 8px 13px; }
+      .mini-bowl { height: 78px; }
+      .mini-bowl svg { width: 112px; }
+      .guest-name { font-size: 11px; }
+      .guest-message { font-size: 11px; }
+      .write-area { padding: 25px 20px 27px; margin-top: 25px; }
+      .form-bottom { align-items: stretch; flex-direction: column; }
+      .btn-submit { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .table-grid { grid-template-columns: 1fr; }
+      .guest-card { max-width: 270px; width: 100%; margin: auto; }
+      .section-heading { flex-direction: column; }
+      .count-wrap { align-items: start; flex-direction: row; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">복</span><span>새해 한 그릇</span></div>
+    <div class="top-note">A LITTLE WISH FOR THE NEW YEAR · 2027</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <div class="eyebrow">HAPPY NEW YEAR 2027</div>
+        <h1 id="main-title">새해의 시작,<br><em>따뜻한 한 그릇</em></h1>
+        <p class="hero-desc">떡국 한 그릇에 새해의 마음을 담았어요.<br>천천히 한 숟갈 먹고, 올해의 안부를 남겨주세요.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="eatBtn" type="button">떡국 먹기 <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-quiet" id="laterBtn" type="button">다음에 먹기</button>
+        </div>
+        <div class="status-line" id="statusLine" aria-live="polite"></div>
+        <div class="hero-meta"><span>한 그릇의 온기</span><i class="meta-dot"></i><span>서로의 새해 인사</span></div>
+      </div>
+
+      <div class="bowl-stage" aria-label="김이 피어오르는 떡국 한 그릇">
+        <div class="orbit"></div>
+        <div class="bowl-wrap" id="bowlWrap">
+          <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+          <svg class="bowl-svg" viewBox="0 0 360 260" role="img" aria-label="고명과 떡이 담긴 떡국">
+            <defs>
+              <linearGradient id="soup" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5e4bc"/><stop offset="1" stop-color="#d9bd8d"/></linearGradient>
+              <linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".55" stop-color="#e8e2d7"/><stop offset="1" stop-color="#c9c4b8"/></linearGradient>
+              <clipPath id="soupClip"><ellipse cx="180" cy="113" rx="130" ry="39"/></clipPath>
+            </defs>
+            <ellipse cx="180" cy="221" rx="132" ry="15" fill="#8d674f" opacity=".13"/>
+            <path d="M43 104 C52 184 92 222 180 226 C268 222 308 184 317 104 Z" fill="url(#porcelain)" stroke="#d0c9bb" stroke-width="2"/>
+            <path d="M54 113 C68 169 105 199 180 203 C255 199 292 169 306 113" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+            <ellipse cx="180" cy="108" rx="139" ry="48" fill="#fffdf7" stroke="#c8c0b2" stroke-width="3"/>
+            <ellipse cx="180" cy="112" rx="130" ry="39" fill="url(#soup)"/>
+            <g clip-path="url(#soupClip)">
+              <path d="M70 117 Q120 88 180 115 T300 110" fill="none" stroke="#fff2d7" stroke-width="5" opacity=".6"/>
+              <g fill="#fff9e9" stroke="#d6c8ad" stroke-width="1.5">
+                <ellipse cx="103" cy="105" rx="17" ry="9" transform="rotate(18 103 105)"/><ellipse cx="146" cy="132" rx="18" ry="9" transform="rotate(-18 146 132)"/><ellipse cx="204" cy="98" rx="18" ry="9" transform="rotate(12 204 98)"/><ellipse cx="250" cy="122" rx="18" ry="9" transform="rotate(-22 250 122)"/><ellipse cx="181" cy="116" rx="16" ry="8" transform="rotate(35 181 116)"/><ellipse cx="280" cy="94" rx="14" ry="8" transform="rotate(28 280 94)"/>
+              </g>
+              <g fill="#e7b94c"><path d="M119 83 q17 -7 25 2 q-11 13 -27 8z"/><path d="M218 135 q15 -12 28 -4 q-7 13 -25 13z"/><path d="M164 89 q10 -9 19 -3 q-6 11 -18 9z"/></g>
+              <g fill="#486148"><path d="M91 128 l22 -14 4 5 -22 14z"/><path d="M229 84 l25 13 -3 5 -25 -13z"/><path d="M180 145 l19 -11 3 4 -19 12z"/><circle cx="139" cy="96" r="3"/><circle cx="268" cy="137" r="3"/></g>
+              <g fill="#293b31" opacity=".95"><path d="M154 103 l13 -7 5 3 -13 8z"/><path d="M235 108 l13 -7 4 3 -14 8z"/><path d="M111 141 l12 -6 4 3 -13 7z"/></g>
+            </g>
+            <ellipse cx="180" cy="108" rx="139" ry="48" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+            <path d="M77 171 Q180 220 283 171" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+            <ellipse cx="180" cy="222" rx="38" ry="7" fill="#d2cbbd" opacity=".7"/>
+          </svg>
+          <div class="spoon" aria-hidden="true"></div>
+          <div class="bowl-shadow"></div>
+          <div class="bowl-caption">one warm bowl, one new beginning.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="guest-section" id="guestbook" aria-labelledby="guest-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">OUR SHARED TABLE</div>
+            <h2 id="guest-title">이제 방명록을 남겨봐요</h2>
+            <p class="section-sub">새해의 다짐도, 작은 안부도 좋아요.<br>당신의 떡국 한 그릇을 식탁 위에 올려주세요.</p>
+          </div>
+          <div class="count-wrap"><span class="count" id="entryCount">00</span><span> bowls on the table</span></div>
+        </div>
+
+        <div class="table-scene">
+          <div class="table-grid" id="tableGrid" aria-live="polite">
+            <div class="empty-table" id="emptyTable">
+              <div><div class="empty-plate">🥣</div><strong>아직 식탁이 비어 있어요.</strong><p>첫 번째 새해 인사를 올려주세요.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guest-cta" id="guestCta">
+          <button class="btn" id="openFormBtn" type="button">내 새해 인사 올리기 <span aria-hidden="true">＋</span></button>
+        </div>
+
+        <form class="write-area" id="guestForm">
+          <div class="write-top"><h3>나의 새해 한 그릇</h3><span>YOUR WISH, YOUR BOWL</span></div>
+          <div class="field">
+            <label for="nickname">닉네임</label>
+            <input id="nickname" name="nickname" type="text" maxlength="12" placeholder="식탁에 표시될 이름" autocomplete="nickname" required />
+            <div class="field-hint"><span>최대 12자까지 입력할 수 있어요.</span><span id="nameCount">0 / 12</span></div>
+          </div>
+          <div class="field">
+            <label for="message">새해의 안부</label>
+            <textarea id="message" name="message" maxlength="120" placeholder="올해 이루고 싶은 일, 누군가에게 전하고 싶은 말…" required></textarea>
+            <div class="field-hint"><span>따뜻한 말 한마디면 충분해요.</span><span id="messageCount">0 / 120</span></div>
+          </div>
+          <div class="form-bottom">
+            <div class="form-message" id="formMessage" role="status"></div>
+            <button class="btn btn-primary btn-submit" type="submit" id="submitBtn">식탁에 올리기 ↗</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>MADE WITH A BOWL OF WARMTH · 2027</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const API_URL = '/api/guestbook';
+  const STORAGE_KEY = 'new-year-tteokguk-guestbook-v1';
+  const bowlWrap = document.getElementById('bowlWrap');
+  const eatBtn = document.getElementById('eatBtn');
+  const laterBtn = document.getElementById('laterBtn');
+  const statusLine = document.getElementById('statusLine');
+  const guestForm = document.getElementById('guestForm');
+  const tableGrid = document.getElementById('tableGrid');
+  const entryCount = document.getElementById('entryCount');
+  const openFormBtn = document.getElementById('openFormBtn');
+  const toast = document.getElementById('toast');
+  const nickname = document.getElementById('nickname');
+  const message = document.getElementById('message');
+  const formMessage = document.getElementById('formMessage');
+  const submitBtn = document.getElementById('submitBtn');
+  let hasEaten = false;
+  let entries = [];
+  let localOnlyMode = false;
+  let toastTimer;
+
+  const bowlArt = (index) => {
+    const garnishes = [
+      '<path d="M55 42l18-10 4 4-18 11z" fill="#52684c"/><path d="M111 39l17 8-3 5-17-8z" fill="#52684c"/>',
+      '<path d="M66 30q13-8 22 1-8 10-21 5z" fill="#e0b54d"/><path d="M110 45l16-8 4 4-17 9z" fill="#53634b"/>',
+      '<path d="M54 46l18-10 4 4-18 11z" fill="#293b31"/><path d="M112 29q13-8 22 1-8 10-21 5z" fill="#e0b54d"/>'
+    ][index % 3];
+    return `<svg viewBox="0 0 180 100" aria-hidden="true"><ellipse cx="90" cy="84" rx="61" ry="8" fill="#8c694d" opacity=".15"/><path d="M27 39q8 49 63 51 55-2 63-51z" fill="#eee9df" stroke="#c9c1b3" stroke-width="2"/><ellipse cx="90" cy="39" rx="65" ry="22" fill="#fffdf7" stroke="#c9c1b3" stroke-width="2"/><ellipse cx="90" cy="40" rx="58" ry="17" fill="#e4d0a6"/><g fill="#fff8e7" stroke="#d5c6aa" stroke-width="1"><ellipse cx="60" cy="36" rx="9" ry="5"/><ellipse cx="88" cy="45" rx="10" ry="5"/><ellipse cx="117" cy="35" rx="9" ry="5"/><ellipse cx="103" cy="27" rx="8" ry="4"/></g>${garnishes}<path d="M41 67q49 26 98 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`;
+  };
+
+  function localEntries() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function saveLocal(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+  function escapeText(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function formatDate(value) {
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return 'NEW YEAR';
+    return new Intl.DateTimeFormat('ko-KR', {year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+  }
+  function render() {
+    entryCount.textContent = String(entries.length).padStart(2, '0');
+    if (!entries.length) {
+      tableGrid.innerHTML = '<div class="empty-table"><div><div class="empty-plate">🥣</div><strong>아직 식탁이 비어 있어요.</strong><p>첫 번째 새해 인사를 올려주세요.</p></div></div>';
+      return;
+    }
+    tableGrid.innerHTML = entries.map((item, i) => `
+      <article class="guest-card" style="animation-delay:${Math.min(i * 55, 330)}ms">
+        <div class="mini-bowl">${bowlArt(i)}</div>
+        <div class="guest-name">${escapeText(item.nickname)}</div>
+        <p class="guest-message">${escapeText(item.message)}</p>
+        <time class="guest-date">${formatDate(item.createdAt)}</time>
+      </article>`).join('');
+  }
+  async function loadEntries() {
+    try {
+      const response = await fetch(API_URL, {headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('server');
+      const data = await response.json();
+      entries = Array.isArray(data.entries) ? data.entries : [];
+    } catch {
+      // API 서버가 연결되지 않은 미리보기에서는 이 기기의 브라우저 저장소를 사용합니다.
+      localOnlyMode = true;
+      entries = localEntries();
+    }
+    render();
+  }
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  function showForm() {
+    guestForm.classList.add('visible');
+    openFormBtn.parentElement.style.display = 'none';
+    guestForm.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(() => nickname.focus({preventScroll:true}), 350);
+  }
+
+  eatBtn.addEventListener('click', () => {
+    if (hasEaten) { showForm(); return; }
+    hasEaten = true;
+    eatBtn.disabled = true;
+    eatBtn.textContent = '한 숟갈 냠…';
+    bowlWrap.classList.remove('eating');
+    void bowlWrap.offsetWidth;
+    bowlWrap.classList.add('eating');
+    statusLine.textContent = '후— 따뜻할 때 한 숟갈. 새해 복도 함께 먹어요.';
+    setTimeout(() => {
+      statusLine.textContent = '맛있게 먹었어요! 이제 당신의 새해 인사를 남겨주세요.';
+      eatBtn.disabled = false;
+      eatBtn.textContent = '방명록 남기기 ↗';
+      showForm();
+    }, 1850);
+  });
+  laterBtn.addEventListener('click', () => {
+    statusLine.textContent = '괜찮아요. 떡국은 따뜻하게 기다리고 있을게요.';
+    showToast('천천히 와도 좋아요. 식탁은 늘 열려 있어요.');
+    document.getElementById('guestbook').scrollIntoView({behavior:'smooth'});
+  });
+  openFormBtn.addEventListener('click', showForm);
+  nickname.addEventListener('input', () => document.getElementById('nameCount').textContent = `${nickname.value.length} / 12`);
+  message.addEventListener('input', () => document.getElementById('messageCount').textContent = `${message.value.length} / 120`);
+
+  guestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const name = nickname.value.trim();
+    const note = message.value.trim();
+    if (!name || !note) { formMessage.textContent = '닉네임과 새해의 안부를 모두 적어주세요.'; return; }
+    if (name.length > 12 || note.length > 120) { formMessage.textContent = '입력 글자 수를 확인해주세요.'; return; }
+    formMessage.textContent = '';
+    submitBtn.disabled = true;
+    submitBtn.textContent = '올리는 중…';
+    guestForm.classList.add('loading');
+    const payload = {nickname:name, message:note};
+    let saved = false;
+    let savedLocally = false;
+    if (localOnlyMode) {
+      const item = {id:Date.now(), ...payload, createdAt:new Date().toISOString()};
+      entries = [item, ...localEntries()].slice(0, 500);
+      saveLocal(entries);
+      saved = true;
+      savedLocally = true;
+    } else {
+      try {
+        const response = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)});
+        if (!response.ok) {
+          const result = await response.json().catch(() => ({}));
+          const error = new Error(result.error || '저장하지 못했어요. 잠시 후 다시 시도해주세요.');
+          error.status = response.status;
+          throw error;
+        }
+        const result = await response.json();
+        entries = result.entries || [result.entry, ...entries];
+        saved = true;
+      } catch (error) {
+        // 입력 오류나 등록 제한은 숨기지 않고, 서버 연결 실패/미배포 상태만 로컬 미리보기로 전환합니다.
+        if (error.status === 400 || error.status === 429) {
+          formMessage.textContent = error.message;
+        } else {
+          localOnlyMode = true;
+          const item = {id:Date.now(), ...payload, createdAt:new Date().toISOString()};
+          entries = [item, ...localEntries()].slice(0, 500);
+          saveLocal(entries);
+          saved = true;
+          savedLocally = true;
+        }
+      }
+    }
+    guestForm.classList.remove('loading');
+    submitBtn.disabled = false;
+    submitBtn.textContent = '식탁에 올리기 ↗';
+    if (!saved) return;
+    render();
+    guestForm.reset();
+    document.getElementById('nameCount').textContent = '0 / 12';
+    document.getElementById('messageCount').textContent = '0 / 120';
+    guestForm.classList.remove('visible');
+    openFormBtn.parentElement.style.display = 'flex';
+    openFormBtn.textContent = '새해 인사 한 그릇 더 올리기 ＋';
+    showToast(savedLocally ? '그릇을 올렸어요! 현재 미리보기에서는 이 기기에만 저장돼요.' : '따뜻한 새해 인사가 모두의 식탁에 올라왔어요. 고마워요!');
+    document.getElementById('guestbook').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  loadEntries();
+})();
+</script>
+</body>
+</html>
